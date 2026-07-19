@@ -1,0 +1,9 @@
+res://Scenes/game.tscn
+res://Scripts/game.gd
+res://Scripts/marble.gd
+res://Scenes/soccer_field.tscn
+res://Scripts/ready_prompt.gd
+res://Scripts/camera_2d.gd
+res://Scenes/goal_message.tscn
+res://Scripts/goal_message.gd
+res://Scripts/goal_banner.gd

@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bqbvie3rpbrcw"]
+
+[ext_resource type="Script" uid="uid://gtp4mid4nfks" path="res://Scripts/marble.gd" id="1_hs7by"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ar21r"]
+friction = 0.6
+bounce = 0.6
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_o7fsy"]
+radius = 15.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_oeg60"]
+
+[sub_resource type="Curve" id="Curve_los77"]
+_limits = [0.0, 5.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.984536, 4.83516), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_04v7d"]
+offsets = PackedFloat32Array(0, 0.710843, 1)
+colors = PackedColorArray(0.666569, 0.666569, 0.666569, 1, 0.811189, 0.81119, 0.811189, 0.566265, 1, 1, 1, 0)
+
+[node name="Marble" type="RigidBody2D" unique_id=1874103604]
+input_pickable = true
+mass = 1.2
+physics_material_override = SubResource("PhysicsMaterial_ar21r")
+gravity_scale = 0.0
+linear_damp = 1.0
+script = ExtResource("1_hs7by")
+metadata/_edit_vertical_guides_ = [-74.0]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=108339599]
+shape = SubResource("CircleShape2D_o7fsy")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1393505293]
+position = Vector2(0, 2.7718e-06)
+scale = Vector2(30, 30)
+mesh = SubResource("SphereMesh_oeg60")
+
+[node name="AimLine" type="Line2D" parent="." unique_id=456312914]
+points = PackedVector2Array(0, 0)
+width = 5.0
+width_curve = SubResource("Curve_los77")
+gradient = SubResource("Gradient_04v7d")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

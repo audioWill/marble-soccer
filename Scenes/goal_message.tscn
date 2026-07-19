@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://25cs1oyadeqt"]
+
+[ext_resource type="Script" uid="uid://da5wksv4hoo3q" path="res://Scripts/goal_banner.gd" id="1_emgm8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_reab8"]
+bg_color = Color(0.7579581, 0.5054007, 0.10309949, 1)
+skew = Vector2(0.1, 0)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(0.32080543, 0.20462842, 0.021013977, 1)
+border_blend = true
+corner_radius_top_left = 6
+corner_radius_top_right = 20
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 30
+
+[node name="GoalBanner" type="Control" unique_id=1091089549]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 379.0
+offset_bottom = 185.0
+script = ExtResource("1_emgm8")
+
+[node name="LeftRope" type="Line2D" parent="." unique_id=1476761051]
+position = Vector2(73, 4)
+points = PackedVector2Array(0, -500, 0, 0)
+width = 5.0
+default_color = Color(0.63529414, 0.41960785, 0.078431375, 1)
+
+[node name="LeftRope2" type="Line2D" parent="." unique_id=876722743]
+position = Vector2(342, 4)
+points = PackedVector2Array(0, -500, 0, 0)
+width = 5.0
+default_color = Color(0.63529414, 0.41960785, 0.078431375, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1812580723]
+z_index = 1
+layout_mode = 0
+offset_right = 399.0
+offset_bottom = 205.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_reab8")
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=1137738633]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.2194912, 0.8200983, 0.19248094, 0.54901963)
+theme_override_font_sizes/font_size = 120
+text = "GOAL!"

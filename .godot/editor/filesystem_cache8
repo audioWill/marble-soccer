@@ -1,0 +1,20 @@
+ea4bc82a6ad023ab7ee23ee620429895
+::res://::1783656757
+icon.svg::CompressedTexture2D::3305531334925973883::1753761383::1753761388::1::::<><>::
+soccer field.jpg::CompressedTexture2D::7868865955275423797::1753761559::1753761697::1::::<><>::
+::res://Scenes/::1783656757
+ball.tscn::PackedScene::8169800008262983616::1783656195::0::1::::<><>::res://Scripts/ball.gd
+game.tscn::PackedScene::5098593831554075330::1783656762::0::1::::<><>::res://Scripts/main.gd<>res://Scripts/force_meter.gd<>uid://c0curt7er3oe6::::res://Scenes/soccer_field.tscn<>uid://donroa4op7vo7::::res://Scenes/ball.tscn<>res://Scripts/teamcolorsetter.gd<>uid://bqbvie3rpbrcw::::res://Scenes/marble.tscn
+goal.tscn::PackedScene::8051187123785308423::1783656195::0::1::::<><>::res://Scripts/goal.gd
+main_menu.tscn::PackedScene::1173670111528162265::1783656195::0::1::::<><>::res://Scripts/main_menu.gd
+marble.tscn::PackedScene::3512796156995444406::1783656195::0::1::::<><>::res://Scripts/marble.gd
+soccer_field.tscn::PackedScene::6532936959779814095::1783656195::0::1::::<><>::uid://dkd0cp7s8shjh::::res://soccer field.jpg<>res://Scripts/soccer_field.gd<>uid://dmyb41h8ma4k6::::res://Scenes/goal.tscn
+::res://Scripts/::1783656195
+ball.gd::GDScript::-1::1783552470::0::1::::<>RigidBody2D<>::
+force_meter.gd::GDScript::-1::1783487200::0::1::::<>ProgressBar<>::
+goal.gd::GDScript::-1::1783456846::0::1::::<>Node2D<>::
+main.gd::GDScript::-1::1783627549::0::1::::<>Node<>::
+main_menu.gd::GDScript::-1::1783656195::0::1::::<>Control<>::
+marble.gd::GDScript::-1::1783567581::0::1::::<>RigidBody2D<>::
+soccer_field.gd::GDScript::-1::1753850661::0::1::::<>Sprite2D<>::
+teamcolorsetter.gd::GDScript::-1::1783281870::0::1::::<>Node<>::
