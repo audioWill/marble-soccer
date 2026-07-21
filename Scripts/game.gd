@@ -2,10 +2,12 @@ extends Node
 
 
 const BALL_SCENE = preload("res://Scenes/ball.tscn")
+const COLLISION_EFFECTS_SCENE = preload("res://Scenes/marble_hit_effects.tscn")
 
 @onready var force_meter = $UI/ForceMeter
 @onready var left_score_label = $UI/LeftScoreLabel
 @onready var right_score_label = $UI/RightScoreLabel
+@onready var goal_message = $UI/GoalMessage
 
 
 var left_score := 0
@@ -79,8 +81,9 @@ func _on_goal_scored(side: String) -> void:
 		left_score_label.text = str(left_score)
 	
 	$Ball.hide()
-	$UI/GoalBanner.drop_down()
+	goal_message.show()
 	await get_tree().create_timer(1.5).timeout
+	goal_message.fade_out()
 	setup_formation()
 	$Ball.show()
 	await get_tree().process_frame

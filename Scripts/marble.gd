@@ -112,3 +112,27 @@ func enable_collision():
 
 func set_game_state(new_state):
 	current_state = new_state
+
+func set_team_color(team, color):
+	var mat = $MeshInstance2D.material as ShaderMaterial
+	$AimLine.modulate = color
+	if team == 0: #LEFT (BLUE)
+		mat.set_shader_parameter("is_red_team", false)
+	elif team == 1: #RIGHT (RED)
+		mat.set_shader_parameter("is_red_team", true)
+	
+
+
+func _on_body_entered(body: Node) -> void:
+	var new_effect = preload("res://Scenes/marble_hit_effects.tscn").instantiate()
+	var effects_node = get_tree().get_first_node_in_group("effects")
+	effects_node.add_child(new_effect)
+	new_effect.global_position = global_position
+	var child = new_effect.get_node("Particles")
+	var mat = child.process_material
+	var speed = linear_velocity.length()
+	var scale_factor = 2
+	var scaled_speed = speed / scale_factor
+	
+	mat.initial_velocity_min = 1 * scaled_speed
+	child.emitting = true

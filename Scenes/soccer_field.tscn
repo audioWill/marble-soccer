@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://c0curt7er3oe6"]
 
-[ext_resource type="Texture2D" uid="uid://dkd0cp7s8shjh" path="res://soccer field.jpg" id="1_c2a7e"]
+[ext_resource type="Texture2D" uid="uid://bmk0bn3rmbs16" path="res://Art/space_arena.png" id="2_40tl8"]
 [ext_resource type="Script" uid="uid://b3mpqesljnmag" path="res://Scripts/soccer_field.gd" id="2_80kr4"]
 [ext_resource type="PackedScene" uid="uid://dmyb41h8ma4k6" path="res://Scenes/goal.tscn" id="2_xhc8u"]
 [ext_resource type="Script" uid="uid://bjr3pxg8up82c" path="res://Scripts/formation_zones.gd" id="4_40tl8"]
+[ext_resource type="Texture2D" uid="uid://ls6ck2r62m6h" path="res://Art/arena_with_lines.png" id="5_nrkum"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w75ky"]
 size = Vector2(16, 10)
@@ -13,14 +14,23 @@ size = Vector2(16, 10)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y8xgx"]
 size = Vector2(241.84518, 312.83392)
 
-[node name="SoccerField" type="Sprite2D" unique_id=1683791523]
-position = Vector2(576, 329)
-scale = Vector2(2.34861, 2.07778)
-texture = ExtResource("1_c2a7e")
+[node name="SoccerField" type="Node2D" unique_id=1806269493]
 script = ExtResource("2_80kr4")
 
+[node name="Background" type="Sprite2D" parent="." unique_id=1215784952]
+visible = false
+position = Vector2(576, 324)
+scale = Vector2(0.69720304, 0.69720304)
+texture = ExtResource("2_40tl8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=988167809]
+position = Vector2(576, 324)
+scale = Vector2(0.7529999, 0.7529999)
+texture = ExtResource("5_nrkum")
+
 [node name="LeftGoal" parent="." unique_id=1392708731 instance=ExtResource("2_xhc8u")]
-position = Vector2(-243.123, 0)
+position = Vector2(4, 321)
+scale = Vector2(2.34861, 1.7314836)
 side = "left"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftGoal" unique_id=1417952947]
@@ -29,7 +39,8 @@ scale = Vector2(1, -7.74009)
 shape = SubResource("RectangleShape2D_w75ky")
 
 [node name="RightGoal" parent="." unique_id=184062155 instance=ExtResource("2_xhc8u")]
-position = Vector2(255.896, 0)
+position = Vector2(1180.0001, 321.00003)
+scale = Vector2(2.34861, 1.7577801)
 side = "right"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightGoal" unique_id=721554854]
@@ -38,34 +49,41 @@ scale = Vector2(1, -7.74009)
 shape = SubResource("RectangleShape2D_w75ky")
 
 [node name="BottomWall" type="StaticBody2D" parent="." unique_id=225145625]
-position = Vector2(0.851568, 158.342)
+position = Vector2(578, 644.00006)
+scale = Vector2(2.34861, 2.07778)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=1244356869]
 shape = SubResource("WorldBoundaryShape2D_2vqpl")
 
 [node name="TopWall" type="StaticBody2D" parent="." unique_id=1979869012]
-position = Vector2(-2.5547, -158.823)
-rotation = -3.12828
+position = Vector2(570, -0.99923706)
+rotation = -3.1298149
+scale = Vector2(2.3485646, 2.0778313)
+skew = 0.00327003
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TopWall" unique_id=738450995]
 shape = SubResource("WorldBoundaryShape2D_2vqpl")
 
 [node name="LeftWall" type="StaticBody2D" parent="." unique_id=1581389605]
-position = Vector2(-243.548, 6.25668)
-rotation = 1.5708
+position = Vector2(4.0007324, 342)
+rotation = 1.5708004
+scale = Vector2(2.07778, 2.34861)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=115497287]
 shape = SubResource("WorldBoundaryShape2D_2vqpl")
 
 [node name="RightWall" type="StaticBody2D" parent="." unique_id=8185936]
-position = Vector2(243.974, -7.70052)
-rotation = 4.69261
+position = Vector2(1148.9998, 313)
+rotation = -1.5931529
+scale = Vector2(2.0778928, 2.34851)
+skew = 0.0048576593
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1070819995]
 shape = SubResource("WorldBoundaryShape2D_2vqpl")
 
 [node name="LeftFormationZone" type="Area2D" parent="." unique_id=61571981]
-position = Vector2(-119.64524, 1.9251328)
+position = Vector2(295, 333)
+scale = Vector2(2.34861, 2.07778)
 script = ExtResource("4_40tl8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftFormationZone" unique_id=1202435538]
@@ -73,7 +91,8 @@ position = Vector2(-2.5547028, -3.3689728)
 shape = SubResource("RectangleShape2D_y8xgx")
 
 [node name="RightFormationZone" type="Area2D" parent="." unique_id=1423269710]
-position = Vector2(125.18043, 2.8876987)
+position = Vector2(870, 335)
+scale = Vector2(2.34861, 2.07778)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightFormationZone" unique_id=670019133]
 position = Vector2(-2.5547028, -3.3689728)

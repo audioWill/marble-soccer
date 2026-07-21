@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Marble Game 2d"
-run/main_scene="res://Scenes/main_menu.tscn"
+run/main_scene="uid://cev2dinhfckxm"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -26,10 +26,12 @@ Globals="*res://Scripts/globals.gd"
 [display]
 
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 
 [global_group]
 
 ball=""
+effects=""
 
 [input]
 
@@ -51,5 +53,5 @@ ready={
 
 [rendering]
 
-renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+viewport/hdr_2d=true

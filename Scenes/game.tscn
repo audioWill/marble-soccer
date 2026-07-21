@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://0igpxiq0o3i8" path="res://Scripts/ready_prompt.gd" id="3_1l0tm"]
 [ext_resource type="PackedScene" uid="uid://c0curt7er3oe6" path="res://Scenes/soccer_field.tscn" id="3_ehrp2"]
 [ext_resource type="PackedScene" uid="uid://donroa4op7vo7" path="res://Scenes/ball.tscn" id="4_axi7w"]
-[ext_resource type="PackedScene" uid="uid://25cs1oyadeqt" path="res://Scenes/goal_message.tscn" id="4_h4fw4"]
+[ext_resource type="Script" uid="uid://da5wksv4hoo3q" path="res://Scripts/goal_banner.gd" id="4_h4fw4"]
 [ext_resource type="Script" uid="uid://b8ss7jxplxb5j" path="res://Scripts/teamcolorsetter.gd" id="5_2pmss"]
 [ext_resource type="PackedScene" uid="uid://bqbvie3rpbrcw" path="res://Scenes/marble.tscn" id="6_blr1b"]
 
@@ -31,6 +31,11 @@ corner_detail = 12
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_t6w86"]
 friction = 0.5
 bounce = 0.6
+
+[sub_resource type="Environment" id="Environment_y8xgx"]
+background_mode = 3
+glow_enabled = true
+glow_bloom = 0.25
 
 [node name="Main" type="Node" unique_id=864142765]
 script = ExtResource("1_gjn6n")
@@ -102,13 +107,26 @@ script = ExtResource("3_1l0tm")
 layout_mode = 2
 text = "PRESS SPACE TO CONTINUE"
 
-[node name="GoalBanner" parent="UI" unique_id=1812580723 instance=ExtResource("4_h4fw4")]
-offset_left = 383.0
-offset_top = -233.0
-offset_right = 742.0
-offset_bottom = -28.0
+[node name="GoalMessage" type="Label" parent="UI" unique_id=1296981268]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 128
+text = "GOAL"
+script = ExtResource("4_h4fw4")
 
 [node name="SoccerField" parent="." unique_id=744778146 instance=ExtResource("3_ehrp2")]
+
+[node name="Effects" type="Node2D" parent="." unique_id=2003392973 groups=["effects"]]
 
 [node name="Ball" parent="." unique_id=1993871570 instance=ExtResource("4_axi7w")]
 position = Vector2(576, 325)
@@ -139,6 +157,7 @@ rotation = -1.08934
 [node name="RightTeam" type="Node" parent="." unique_id=1424625070]
 script = ExtResource("5_2pmss")
 ball_color = Color(0.781098, 0.16769, 0.275993, 1)
+current_team = 1
 
 [node name="Marble6" parent="RightTeam" unique_id=530386197 groups=["marbles"] instance=ExtResource("6_blr1b")]
 position = Vector2(916, 188)
@@ -161,5 +180,8 @@ rotation = -1.08934
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1421289191]
 position = Vector2(575, 327)
 script = ExtResource("2_v158k")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=388648942]
+environment = SubResource("Environment_y8xgx")
 
 [connection signal="goal_scored" from="SoccerField" to="Camera2D" method="_on_soccer_field_goal_scored"]

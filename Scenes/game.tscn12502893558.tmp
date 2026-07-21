@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://cev2dinhfckxm"]
+
+[ext_resource type="Script" uid="uid://t0nnqa2gtmrv" path="res://Scripts/game.gd" id="1_gjn6n"]
+[ext_resource type="Script" uid="uid://b1uphtps3fukd" path="res://Scripts/force_meter.gd" id="2_5tc3o"]
+[ext_resource type="Script" uid="uid://ud54arwj57r3" path="res://Scripts/camera_2d.gd" id="2_v158k"]
+[ext_resource type="Script" uid="uid://0igpxiq0o3i8" path="res://Scripts/ready_prompt.gd" id="3_1l0tm"]
+[ext_resource type="PackedScene" uid="uid://c0curt7er3oe6" path="res://Scenes/soccer_field.tscn" id="3_ehrp2"]
+[ext_resource type="PackedScene" uid="uid://donroa4op7vo7" path="res://Scenes/ball.tscn" id="4_axi7w"]
+[ext_resource type="Script" uid="uid://b8ss7jxplxb5j" path="res://Scripts/teamcolorsetter.gd" id="5_2pmss"]
+[ext_resource type="PackedScene" uid="uid://bqbvie3rpbrcw" path="res://Scenes/marble.tscn" id="6_blr1b"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_svgha"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ldgsr"]
+bg_color = Color(0.004019165, 0.004019165, 0.004019165, 0.34901962)
+skew = Vector2(0.2, 0)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(0.0076186024, 0.0076186024, 0.0076186024, 0.64705884)
+border_blend = true
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 12
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_t6w86"]
+friction = 0.5
+bounce = 0.6
+
+[sub_resource type="Environment" id="Environment_y8xgx"]
+background_mode = 3
+glow_enabled = true
+glow_bloom = 0.25
+
+[node name="Main" type="Node" unique_id=864142765]
+script = ExtResource("1_gjn6n")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=2039382514]
+
+[node name="LeftScoreLabel" type="Label" parent="UI" unique_id=1449158414]
+offset_left = 312.0
+offset_top = 9.0
+offset_right = 352.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 50
+text = "0"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="RightScoreLabel" type="Label" parent="UI" unique_id=527759560]
+offset_left = 810.0
+offset_top = 8.0
+offset_right = 850.0
+offset_bottom = 77.0
+theme_override_font_sizes/font_size = 50
+text = "0"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ForceMeter" type="ProgressBar" parent="UI" unique_id=559381628]
+offset_left = 434.0
+offset_top = 10.0
+offset_right = 734.0
+offset_bottom = 40.0
+theme_override_styles/background = SubResource("StyleBoxFlat_svgha")
+show_percentage = false
+script = ExtResource("2_5tc3o")
+
+[node name="FormationMessage" type="Label" parent="UI" unique_id=1062148673]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -105.0
+offset_top = 21.0
+offset_right = 106.0
+offset_bottom = 44.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 30
+text = "CREATE YOUR FORMATION!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReadyPrompt" type="PanelContainer" parent="UI" unique_id=1235362128]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -106.0
+offset_top = -51.0
+offset_right = 106.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ldgsr")
+script = ExtResource("3_1l0tm")
+
+[node name="Label" type="Label" parent="UI/ReadyPrompt" unique_id=1946039703]
+layout_mode = 2
+text = "PRESS SPACE TO CONTINUE"
+
+[node name="GoalMessage" type="Label" parent="UI" unique_id=1296981268]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 128
+text = "GOAL"
+
+[node name="SoccerField" parent="." unique_id=744778146 instance=ExtResource("3_ehrp2")]
+
+[node name="Ball" parent="." unique_id=1993871570 instance=ExtResource("4_axi7w")]
+position = Vector2(576, 325)
+physics_material_override = SubResource("PhysicsMaterial_t6w86")
+
+[node name="LeftTeam" type="Node" parent="." unique_id=253939211]
+script = ExtResource("5_2pmss")
+ball_color = Color(0.0222237, 0.2577, 0.999992, 1)
+
+[node name="Marble" parent="LeftTeam" unique_id=739136451 groups=["marbles"] instance=ExtResource("6_blr1b")]
+position = Vector2(401, 187)
+
+[node name="Marble2" parent="LeftTeam" unique_id=1978444325 groups=["marbles"] instance=ExtResource("6_blr1b")]
+position = Vector2(379, 402)
+
+[node name="Marble3" parent="LeftTeam" unique_id=1124774870 groups=["marbles"] instance=ExtResource("6_blr1b")]
+position = Vector2(296, 291)
+rotation = -1.08934
+
+[node name="Marble4" parent="LeftTeam" unique_id=441718749 groups=["marbles"] instance=ExtResource("6_blr1b")]
+position = Vector2(217, 428)
+rotation = -1.08934
+
+[node name="Marble5" parent="LeftTeam" unique_id=1096196677 groups=["marbles"] instance=ExtResource("6_blr1b")]
+position = Vector2(210, 164)
+rotation = -1.08934
+
+[node name="RightTeam" type="Node" parent="." unique_id=1424625070]
+script = ExtResource("5_2pmss")
+ball_color = Color(0.781098, 0.16769, 0.275993, 1)
+current_team = 1
+
+[node name="Marble6" parent="RightTeam" unique_id=530386197 groups=["marbles"] instance=ExtResource("6_blr1b")]
+position = Vector2(916, 188)
+
+[node name="Marble7" parent="RightTeam" unique_id=570351078 groups=["marbles"] instance=ExtResource("6_blr1b")]
+position = Vector2(894, 403)
+
+[node name="Marble8" parent="RightTeam" unique_id=1810107882 groups=["marbles"] instance=ExtResource("6_blr1b")]
+position = Vector2(811, 292)
+rotation = -1.08934
+
+[node name="Marble9" parent="RightTeam" unique_id=561589126 groups=["marbles"] instance=ExtResource("6_blr1b")]
+position = Vector2(732, 429)
+rotation = -1.08934
+
+[node name="Marble10" parent="RightTeam" unique_id=826777933 groups=["marbles"] instance=ExtResource("6_blr1b")]
+position = Vector2(725, 165)
+rotation = -1.08934
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1421289191]
+position = Vector2(575, 327)
+script = ExtResource("2_v158k")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=388648942]
+environment = SubResource("Environment_y8xgx")
+
+[connection signal="goal_scored" from="SoccerField" to="Camera2D" method="_on_soccer_field_goal_scored"]

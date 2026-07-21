@@ -1,9 +1,9 @@
+res://Scenes/marble.tscn
+res://Shaders/marble.gdshader
 res://Scenes/game.tscn
-res://Scripts/game.gd
+res://Scenes/main_menu.tscn
 res://Scripts/marble.gd
-res://Scenes/soccer_field.tscn
-res://Scripts/ready_prompt.gd
-res://Scripts/camera_2d.gd
-res://Scenes/goal_message.tscn
-res://Scripts/goal_message.gd
+res://Scripts/teamcolorsetter.gd
+res://Scripts/game.gd
 res://Scripts/goal_banner.gd
+res://Scenes/marble_hit_effects.tscn

@@ -1,4 +1,4 @@
-extends Sprite2D
+extends Node2D
 
 signal goal_scored(side)
 
