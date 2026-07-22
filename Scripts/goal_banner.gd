@@ -10,7 +10,11 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
+
 func fade_out():
 	var tween = create_tween()
 	tween.EASE_OUT
 	tween.tween_property(self, "modulate:a", 0.0,0.5)
+	await tween.finished
+	hide()
+	modulate.a = 1

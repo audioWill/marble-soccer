@@ -1,9 +1,10 @@
-res://Scenes/marble.tscn
 res://Shaders/marble.gdshader
 res://Scenes/game.tscn
+res://Scripts/globals.gd
+res://Scripts/goal.gd
+res://Scripts/game.gd
+res://Scenes/game_over.tscn
+res://Scenes/game_over.gd
 res://Scenes/main_menu.tscn
 res://Scripts/marble.gd
-res://Scripts/teamcolorsetter.gd
-res://Scripts/game.gd
-res://Scripts/goal_banner.gd
 res://Scenes/marble_hit_effects.tscn

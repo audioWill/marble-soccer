@@ -1,8 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://dmyb41h8ma4k6"]
+[gd_scene format=3 uid="uid://dmyb41h8ma4k6"]
 
-[ext_resource type="Script" path="res://Scripts/goal.gd" id="1_xsj0r"]
+[ext_resource type="Script" uid="uid://n3vx2iqsckhm" path="res://Scripts/goal.gd" id="1_xsj0r"]
 
-[node name="Goal" type="Area2D"]
+[node name="Goal" type="Area2D" unique_id=758265268]
 script = ExtResource("1_xsj0r")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="goal_scored" from="." to="." method="_on_goal_scored"]

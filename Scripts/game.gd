@@ -71,25 +71,31 @@ func change_state(new_state):
 
 func _on_goal_scored(side: String) -> void:
 	change_state(GameConstants.GameState.GOAL)
-
+	var scoring_team = ""
 	if side == "left":
 		right_score += 1
 		right_score_label.text = str(right_score)
+		scoring_team = "red"
 
 	elif side == "right":
 		left_score += 1
 		left_score_label.text = str(left_score)
-	
+		scoring_team = "blue"
+		
 	$Ball.hide()
-	goal_message.show()
 	await get_tree().create_timer(1.5).timeout
-	goal_message.fade_out()
-	setup_formation()
-	$Ball.show()
-	await get_tree().process_frame
-	await get_tree().process_frame
-	change_state(GameConstants.GameState.PLAYING)
-	
+	if left_score >= Globals.max_score or right_score >= Globals.max_score:
+		change_state(GameConstants.GameState.GAME_OVER)
+		handle_game_over(scoring_team)
+	else:
+		goal_message.show()
+		goal_message.fade_out()
+		setup_formation()
+		$Ball.show()
+		await get_tree().process_frame
+		await get_tree().process_frame
+		change_state(GameConstants.GameState.PLAYING)
+		
 	
 
 
@@ -190,3 +196,7 @@ func check_right_team():
 				return false
 	return true
 	
+
+func handle_game_over(team):
+	$UI/GameOver/Label.text = team + " team wins!"
+	$UI/GameOver.show()

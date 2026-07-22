@@ -131,8 +131,10 @@ func _on_body_entered(body: Node) -> void:
 	var child = new_effect.get_node("Particles")
 	var mat = child.process_material
 	var speed = linear_velocity.length()
-	var scale_factor = 2
-	var scaled_speed = speed / scale_factor
-	
+	var speed_scale_factor = 2
+	var scaled_speed = speed / speed_scale_factor
+	var variable_particle_amount = remap(speed, 1.0, 800.0, 1.0, 12.0)
+	var variable_brightness = remap(speed, 1.0, 800.0, 1.0, 12.0)
+	child.amount = roundi(variable_particle_amount)
 	mat.initial_velocity_min = 1 * scaled_speed
 	child.emitting = true

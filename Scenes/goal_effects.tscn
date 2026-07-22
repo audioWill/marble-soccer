@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://fjbx6mpmhaae"]
+
+[ext_resource type="Texture2D" uid="uid://3cgiawrqe51c" path="res://Art/simple_particle.png" id="1_fa5si"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_y8xgx"]
+resource_local_to_scene = true
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_glsvn"]
+_data = [Vector2(0.004608296, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_s6b7i"]
+curve = SubResource("Curve_glsvn")
+
+[sub_resource type="Gradient" id="Gradient_d62f1"]
+offsets = PackedFloat32Array(0, 0.85340315, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.22513089, 0.22513089, 0.22513089, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_d62f1"]
+gradient = SubResource("Gradient_d62f1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6mt0n"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 251.72
+initial_velocity_max = 342.25
+gravity = Vector3(0, 98, 0)
+scale_min = 0.14999999
+scale_max = 0.25
+color_ramp = SubResource("GradientTexture1D_d62f1")
+alpha_curve = SubResource("CurveTexture_s6b7i")
+
+[node name="GoalEffects" type="Node2D" unique_id=1961186156]
+
+[node name="Particles" type="GPUParticles2D" parent="." unique_id=339939709]
+material = SubResource("CanvasItemMaterial_y8xgx")
+emitting = false
+amount = 500
+texture = ExtResource("1_fa5si")
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.9
+process_material = SubResource("ParticleProcessMaterial_6mt0n")

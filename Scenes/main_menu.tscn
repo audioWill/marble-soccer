@@ -1,13 +1,36 @@
 [gd_scene format=3 uid="uid://qysf7uqjpkx2"]
 
 [ext_resource type="Script" uid="uid://dvidgwmtdm4av" path="res://Scripts/main_menu.gd" id="1_utyxm"]
+[ext_resource type="Texture2D" uid="uid://bmk0bn3rmbs16" path="res://Art/space_arena.png" id="2_48xlc"]
 
 [node name="MainMenu" type="Control" unique_id=1825716371]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 1152.0
-offset_bottom = 648.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_utyxm")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1525171598]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_48xlc")
+expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=766539424]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.9607843)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=853435503]
 layout_mode = 1

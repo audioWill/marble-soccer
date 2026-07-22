@@ -97,3 +97,24 @@ scale = Vector2(2.34861, 2.07778)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightFormationZone" unique_id=670019133]
 position = Vector2(-2.5547028, -3.3689728)
 shape = SubResource("RectangleShape2D_y8xgx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1212153492]
+visible = false
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=532425851]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=730705477]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.85431874, 0.8528289)
+texture = ExtResource("5_nrkum")
