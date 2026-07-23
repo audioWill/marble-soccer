@@ -1,6 +1,7 @@
 extends Node2D
 
 # @onready var ball = get_node("/root/Main/Ball")
+@onready var sfx_player = $AudioStreamPlayer2D
 @export var side : String
 
 signal goal_scored(side)
@@ -24,6 +25,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _on_goal_scored(side: Variant) -> void:
+	sfx_player.play()
 	var new_effect = preload("res://Scenes/goal_effects.tscn").instantiate()
 	var effects_node = get_tree().get_first_node_in_group("effects")
 
@@ -40,3 +42,17 @@ func _on_goal_scored(side: Variant) -> void:
 		mat.color = Color(3.0, 0.15, 0.1)
 
 	particles.emitting = true
+	push_marbles()
+
+func push_marbles():
+	var goal_position = global_position
+	for marble in get_tree().get_nodes_in_group("marbles"):
+		var marble_position = marble.global_position
+		var min_force = 0
+		var max_force = 1000
+		var distance = goal_position.distance_to(marble_position)
+		var max_distance = 1300
+		var min_distance = 0
+		var scaled_force = remap(distance, min_distance, max_distance, max_force, min_force)
+		var direction: Vector2 = (marble_position - goal_position).normalized()
+		marble.apply_central_impulse(direction * scaled_force)

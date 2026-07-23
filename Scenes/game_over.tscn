@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4kudtevnlpdd"]
 
-[ext_resource type="Script" uid="uid://70lrn6osl26g" path="res://Scenes/game_over.gd" id="1_ojehl"]
+[ext_resource type="Script" uid="uid://70lrn6osl26g" path="res://Scripts/game_over.gd" id="1_ojehl"]
 
 [node name="GameOver" type="Control" unique_id=294892512]
 layout_mode = 3

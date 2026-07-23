@@ -1,9 +1,16 @@
 [gd_scene format=3 uid="uid://dmyb41h8ma4k6"]
 
 [ext_resource type="Script" uid="uid://n3vx2iqsckhm" path="res://Scripts/goal.gd" id="1_xsj0r"]
+[ext_resource type="AudioStream" uid="uid://w2pvn0yjoul0" path="res://SFX/goal.ogg" id="2_s0pnd"]
 
 [node name="Goal" type="Area2D" unique_id=758265268]
 script = ExtResource("1_xsj0r")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=120536070]
+stream = ExtResource("2_s0pnd")
+volume_db = -0.12
+panning_strength = 1.32
+bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="goal_scored" from="." to="." method="_on_goal_scored"]

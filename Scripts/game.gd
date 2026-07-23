@@ -8,6 +8,7 @@ const COLLISION_EFFECTS_SCENE = preload("res://Scenes/marble_hit_effects.tscn")
 @onready var left_score_label = $UI/LeftScoreLabel
 @onready var right_score_label = $UI/RightScoreLabel
 @onready var goal_message = $UI/GoalMessage
+@onready var pause_menu = $UI/PauseMenu
 
 
 var left_score := 0
@@ -16,6 +17,7 @@ var right_score := 0
 var current_state
 
 var x = 0
+var is_paused: bool = false
 
 func _ready() -> void:
 	$SoccerField.goal_scored.connect(_on_goal_scored)
@@ -83,12 +85,13 @@ func _on_goal_scored(side: String) -> void:
 		scoring_team = "blue"
 		
 	$Ball.hide()
-	await get_tree().create_timer(1.5).timeout
 	if left_score >= Globals.max_score or right_score >= Globals.max_score:
+		await get_tree().create_timer(1.5).timeout
 		change_state(GameConstants.GameState.GAME_OVER)
 		handle_game_over(scoring_team)
 	else:
 		goal_message.show()
+		await get_tree().create_timer(1.5).timeout
 		goal_message.fade_out()
 		setup_formation()
 		$Ball.show()
@@ -128,6 +131,16 @@ func setup_formation():
 
 	reset_ball()
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		if is_paused == false:
+			is_paused = true
+			pause_menu.show()
+			get_tree().paused = true
+		elif is_paused == true:
+			pause_menu.hide()
+			get_tree().paused = false
+			is_paused = false
 
 func disable_collisions():
 	for marble in get_tree().get_nodes_in_group("marbles"):

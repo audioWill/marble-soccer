@@ -8,3 +8,11 @@ res://Scenes/game_over.gd
 res://Scenes/main_menu.tscn
 res://Scripts/marble.gd
 res://Scenes/marble_hit_effects.tscn
+res://Scenes/goal.tscn
+res://Scenes/soccer_field.tscn
+res://default_bus_layout.tres
+res://Scenes/marble.tscn
+res://Scenes/pause_menu.tscn
+res://Scripts/pause_menu.gd
+res://Scripts/ball.gd
+res://Scenes/ball.tscn

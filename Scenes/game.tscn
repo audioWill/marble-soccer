@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://b8ss7jxplxb5j" path="res://Scripts/teamcolorsetter.gd" id="5_2pmss"]
 [ext_resource type="PackedScene" uid="uid://c4kudtevnlpdd" path="res://Scenes/game_over.tscn" id="5_ldgsr"]
 [ext_resource type="PackedScene" uid="uid://bqbvie3rpbrcw" path="res://Scenes/marble.tscn" id="6_blr1b"]
+[ext_resource type="PackedScene" uid="uid://dtkrcs6a74dwk" path="res://Scenes/pause_menu.tscn" id="6_o5yvi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_svgha"]
 bg_color = Color(1, 1, 1, 0)
@@ -39,9 +40,11 @@ glow_enabled = true
 glow_bloom = 0.25
 
 [node name="Main" type="Node" unique_id=864142765]
+process_mode = 3
 script = ExtResource("1_gjn6n")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=2039382514]
+process_mode = 3
 
 [node name="LeftScoreLabel" type="Label" parent="UI" unique_id=1449158414]
 offset_left = 312.0
@@ -109,6 +112,7 @@ layout_mode = 2
 text = "PRESS SPACE TO CONTINUE"
 
 [node name="GoalMessage" type="Label" parent="UI" unique_id=1296981268]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -125,6 +129,9 @@ text = "GOAL!"
 script = ExtResource("4_h4fw4")
 
 [node name="GameOver" parent="UI" unique_id=294892512 instance=ExtResource("5_ldgsr")]
+visible = false
+
+[node name="PauseMenu" parent="UI" unique_id=1559485562 instance=ExtResource("6_o5yvi")]
 visible = false
 
 [node name="SoccerField" parent="." unique_id=744778146 instance=ExtResource("3_ehrp2")]

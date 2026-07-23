@@ -1,9 +1,16 @@
 extends RigidBody2D
 
 @onready var aim_line = $AimLine
+@onready var clink_sfx_player = $ClinkSFX
+@onready var whoosh_sfx_player = $WhooshSFX
 
 @export var max_force := 300.0
 @export var max_aim_length := 300
+
+var sfx_clink_1 = preload("res://SFX/clink_1.ogg")
+var sfx_clink_2 = preload("res://SFX/clink_2.ogg")
+var sfx_clink_3 = preload("res://SFX/clink_3.ogg")
+var sfx_woosh = preload("res://SFX/woosh.ogg")
 
 var is_being_dragged := false
 var drag_start := Vector2.ZERO
@@ -36,6 +43,9 @@ func _physics_process(delta: float) -> void:
 				apply_central_impulse(clamped_force * 5)
 				is_being_dragged = false
 				aim_line.hide()
+				whoosh_sfx_player.pitch_scale = remap(clamped_force.length(), 0, 300, 0.98, 1.2)
+				whoosh_sfx_player.volume_db = remap(clamped_force.length(), 0, 300, -9, -6)
+				whoosh_sfx_player.play()
 			if Input.is_action_just_pressed("cancel_shot"):
 				if is_being_dragged:
 					is_being_dragged = false   #CANCELS THE SHOT WHEN PRESSING RIGHT CLICK
@@ -124,6 +134,8 @@ func set_team_color(team, color):
 
 
 func _on_body_entered(body: Node) -> void:
+	clink_sfx_player.volume_db = remap_based_on_speed(-10,1)
+	clink_sfx_player.play()
 	var new_effect = preload("res://Scenes/marble_hit_effects.tscn").instantiate()
 	var effects_node = get_tree().get_first_node_in_group("effects")
 	effects_node.add_child(new_effect)
@@ -133,8 +145,12 @@ func _on_body_entered(body: Node) -> void:
 	var speed = linear_velocity.length()
 	var speed_scale_factor = 2
 	var scaled_speed = speed / speed_scale_factor
-	var variable_particle_amount = remap(speed, 1.0, 800.0, 1.0, 12.0)
-	var variable_brightness = remap(speed, 1.0, 800.0, 1.0, 12.0)
+	var variable_particle_amount = remap_based_on_speed(1,12)
+	var variable_brightness = remap_based_on_speed(1,12)
 	child.amount = roundi(variable_particle_amount)
 	mat.initial_velocity_min = 1 * scaled_speed
 	child.emitting = true
+
+func remap_based_on_speed(value1, value2):
+	var speed = linear_velocity.length()
+	return remap(speed, 1.0, 800.0, value1, value2)

@@ -1,3 +1,5 @@
+AudioStreamPlayer2D
+Marker2D
 ColorRect
 TextureRect
 Button
@@ -10,5 +12,3 @@ Node2D
 GPUParticles2D
 Node
 WorldEnvironment
-Sprite2D
-Line2D

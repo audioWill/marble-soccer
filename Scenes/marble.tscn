@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://gtp4mid4nfks" path="res://Scripts/marble.gd" id="1_hs7by"]
 [ext_resource type="Shader" uid="uid://dingnumset531" path="res://Shaders/marble.gdshader" id="2_v8vi7"]
+[ext_resource type="PackedScene" uid="uid://i3wqc0fpc5lp" path="res://Scenes/clink_sfx.tscn" id="3_nqesa"]
+[ext_resource type="AudioStream" uid="uid://d27dw1mp7dip1" path="res://SFX/woosh.ogg" id="6_fpsi4"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ar21r"]
 friction = 0.6
@@ -54,6 +56,13 @@ material = SubResource("ShaderMaterial_y8xgx")
 position = Vector2(0, 2.7718e-06)
 scale = Vector2(30, 30)
 mesh = SubResource("SphereMesh_oeg60")
+
+[node name="ClinkSFX" parent="." unique_id=2034254844 instance=ExtResource("3_nqesa")]
+
+[node name="WhooshSFX" type="AudioStreamPlayer2D" parent="." unique_id=2001206741]
+stream = ExtResource("6_fpsi4")
+volume_db = -5.0
+bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="input_event" from="." to="." method="_on_input_event"]
