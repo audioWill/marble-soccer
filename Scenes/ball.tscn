@@ -14,6 +14,8 @@ bounce = 0.6
 [node name="Ball" type="RigidBody2D" unique_id=1414743210 groups=["ball"]]
 physics_material_override = SubResource("PhysicsMaterial_44iap")
 gravity_scale = 0.0
+contact_monitor = true
+max_contacts_reported = 10
 linear_damp = 1.0
 script = ExtResource("1_obx17")
 
@@ -26,3 +28,5 @@ scale = Vector2(1.5, 1.5)
 shape = SubResource("CircleShape2D_uajwm")
 
 [node name="ClinkSFX" parent="." unique_id=2034254844 instance=ExtResource("2_ij5cq")]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

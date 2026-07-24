@@ -136,6 +136,8 @@ func set_team_color(team, color):
 func _on_body_entered(body: Node) -> void:
 	clink_sfx_player.volume_db = remap_based_on_speed(-10,1)
 	clink_sfx_player.play()
+	print("playing: ", clink_sfx_player.playing)
+	print("position: ", global_position)
 	var new_effect = preload("res://Scenes/marble_hit_effects.tscn").instantiate()
 	var effects_node = get_tree().get_first_node_in_group("effects")
 	effects_node.add_child(new_effect)
